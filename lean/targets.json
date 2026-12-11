@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-030953-4C19-CliffordWeakStabilizerCodeOutsideStabilizerCodes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a projective error model $(G,\\pi)$ on a nonzero finite-dimensional complex Hilbert space $V$ with a nonzero subspace $W\\subseteq V$ that is both a Clifford code and a weak stabilizer code, but is not a stabilizer code?\n\nEquivalently, writing $\\mathrm{St}_{(G,\\pi)}(V)$, $\\mathrm{wSt}_{(G,\\pi)}(V)$ and $\\mathrm{Cl}_{(G,\\pi)}(V)$ for the three collections of codes, does there exist such a model with\n$$\n\\mathrm{St}_{(G,\\pi)}(V)\\ne \\mathrm{wSt}_{(G,\\pi)}(V)\\cap\\mathrm{Cl}_{(G,\\pi)}(V)?\n$$",
+          "title": "A Clifford weak stabilizer code that is not a stabilizer code",
+          "value": "The question asks whether the intersection of two classes of quantum codes defined by projective induction and by subgroup eigenspaces can strictly contain the stabilizer codes."
+        },
+        "zh": {
+          "statement": "是否存在非零有限维复 Hilbert 空间 $V$ 上的射影误差模型 $(G,\\pi)$，以及非零子空间 $W\\subseteq V$，使得 $W$ 同时是 Clifford 码和弱稳定子码，却不是稳定子码？\n\n等价地，记 $\\mathrm{St}_{(G,\\pi)}(V)$、$\\mathrm{wSt}_{(G,\\pi)}(V)$ 和 $\\mathrm{Cl}_{(G,\\pi)}(V)$ 分别为相应的三类码的集合。是否存在这样的模型，使\n$$\n\\mathrm{St}_{(G,\\pi)}(V)\\ne \\mathrm{wSt}_{(G,\\pi)}(V)\\cap\\mathrm{Cl}_{(G,\\pi)}(V)?\n$$",
+          "title": "是否存在同时为 Clifford 码和弱稳定子码却不是稳定子码的码",
+          "value": "本题询问由射影诱导定义的 Clifford 码和由子群共同特征空间定义的弱稳定子码的交集，是否可能严格包含稳定子码这一类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonas Eidesen"
+        ],
+        "locator": "Question 11.2 in section 11 on page 22 of version 3. The equivalent equality question appears as the first question at the end of section 5 on page 15.",
+        "path": "README.md",
+        "prior_credit": "Jonas Eidesen posed the question and introduced the weak stabilizer code definition used here.",
+        "revision": "18021eb235359fb8fe6abd7c9d46bd9a2abfd5f1",
+        "sha256": "6e54ce8583504b0a8e21f309e4b1951bf64e40ab631c2bce80826089325e7238"
+      },
+      "state": "preparing",
+      "target_digest": "582ee3413cc76d1a037f51051fccaa3d207b36d3315bed15ba2fe7e162d251e0"
+    }
+  }
 }
