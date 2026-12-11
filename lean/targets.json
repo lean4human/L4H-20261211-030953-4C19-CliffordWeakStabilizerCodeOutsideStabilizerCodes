@@ -24,6 +24,30 @@
           "value": "本题询问由射影诱导定义的 Clifford 码和由子群共同特征空间定义的弱稳定子码的交集，是否可能严格包含稳定子码这一类。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero space and the zero code are excluded explicitly. The full code space is excluded by its trivial-subgroup stabilizer description. All subgroup indices and code dimensions in the Clifford condition are the ordinary finite ones.",
+        "correspondence": {
+          "conclusion": "The same code subspace is Clifford and weak stabilizer, and every normal subgroup with a phase function fails to realize it as a simultaneous eigenspace.",
+          "correspondence": "Proposition 5.12 and the two stabilizer definitions reduce the collection inequality to an existential witness. In orthonormal coordinates, Frobenius reciprocity and the coset basis make the dimension equation equivalent to the required induced isomorphism.",
+          "definitions": "Section 2.2 and Definition 3.2 define the model. Definitions 5.1 and 5.2 give simultaneous phase eigenspaces, with normality for the stabilizer case. Definition 5.8 gives invariant irreducible restriction and projective induction.",
+          "hypotheses": "The ambient space is nonzero, finite dimensional and complex. The group is finite and its representation is unitary, projectively faithful and irreducible. The code is a nonzero complex subspace.",
+          "reviewer": "site-review-quc4VG5S9KXTk09mjg53lPT3NOEFvjm8NEdCUqgqY6o",
+          "scope": "The question covers all finite projective error models and asks for an example. Question 11.3 imposes square order and asks a separate cardinality and nonnormality question.",
+          "source_statement": "Question 11.2 on page 22 asks for a projective error model in which the stabilizer code collection differs from the intersection of the weak stabilizer and Clifford code collections. Section 5 on page 15 asks the equivalent equality question."
+        },
+        "dependencies": "The correspondence uses the paper’s standing conventions, Definitions 3.2, 5.1, 5.2 and 5.8, Proposition 5.12, and the projective coset basis and reciprocity in Section 2.4.",
+        "domains": "Finite groups, positive-dimensional complex Hilbert spaces, projective unitary actions, all complex linear subspaces, and all subgroup functions valued in the unit circle.",
+        "evidence": {
+          "audit_sha256": "6d9dd4bde8481e1472684ae8da7644eebf4b67c89491ae670ab463cd41090f0d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a0e6a647dc9e69a08aff1c8409bb275a70ea99c676518c7e04feeedde9b89f7e"
+        },
+        "nonvacuity": "Nonzero code dimension gives a nonzero map in the induction argument. The proposed inequivalence is a genuine existence question about admissible projective error models, with neither a dimension cap nor a square-order restriction.",
+        "preparer": "site-publication-18021eb235359fb8fe6abd7c9d46bd9a2abfd5f1",
+        "reviewer": "site-review-quc4VG5S9KXTk09mjg53lPT3NOEFvjm8NEdCUqgqY6o",
+        "source_sha256": "6e54ce8583504b0a8e21f309e4b1951bf64e40ab631c2bce80826089325e7238",
+        "target_digest": "582ee3413cc76d1a037f51051fccaa3d207b36d3315bed15ba2fe7e162d251e0"
+      },
       "source": {
         "authors": [
           "Jonas Eidesen"
@@ -34,7 +58,7 @@
         "revision": "18021eb235359fb8fe6abd7c9d46bd9a2abfd5f1",
         "sha256": "6e54ce8583504b0a8e21f309e4b1951bf64e40ab631c2bce80826089325e7238"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "582ee3413cc76d1a037f51051fccaa3d207b36d3315bed15ba2fe7e162d251e0"
     }
   }
