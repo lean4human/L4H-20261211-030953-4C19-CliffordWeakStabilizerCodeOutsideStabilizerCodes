@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A proper-subspace test is unnecessary. The whole space is a stabilizer code for the trivial subgroup with its actual scalar phase at the identity, and the final conjunct excludes it.",
+      "clause": "witness-domain",
+      "conclusion": "The same subspace and the same group action occur in the three code predicates in the concluding conjunction.",
+      "definitions": "A finite-dimensional complex Hilbert space is represented in orthonormal coordinates. A complex submodule represents its complex linear subspace.",
+      "dependencies": "This uses the finite group and unitary conventions in Section 2.2, the nonzero-space convention in Section 3, and transport along an orthonormal basis.",
+      "hypotheses": "The dimension must be positive, the group must be finite, and the chosen subspace must be nonzero. These requirements use the paper’s standing conventions and code definitions.",
+      "nonvacuity": "Finite groups can be transported to finite types by enumerating their elements. Positive dimensions and nonzero subspaces are allowed within the chosen coordinate model.",
+      "quantifiers": "The source asks for one Hilbert space, one model on it, and one subspace. All of these choices occur under existential quantifiers in the target.",
+      "scope_and_credit": "Jonas Eidesen states the existence question as Question 11.2. The target allows ambient spaces and groups of arbitrary finite dimension and order respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lift may act at the identity by a scalar phase. This is compatible with the homomorphism identity in the quotient used in the source.",
+      "clause": "projective-error-model",
+      "conclusion": "The matrix product law gives the quotient homomorphism, the phase comparison makes it injective, and the invariant-subspace condition makes the action irreducible.",
+      "definitions": "The unitary group modulo scalar unitaries is the projective unitary group. Equality of two quotient images is exactly equality of the corresponding lifts up to a unit scalar.",
+      "dependencies": "Section 2.2 defines projective representations and projective faithfulness. Definition 3.2 adds irreducibility to obtain a projective error model.",
+      "hypotheses": "The fixed positive dimension makes unitary matrices invertible and determines the scalar in each product law uniquely. Associativity then supplies the multiplier identity.",
+      "nonvacuity": "A map meeting these clauses is a projective error model on the chosen space. The matrix encoding has exactly the unitary lifts allowed by the paper.",
+      "quantifiers": "Every group element has a unitary matrix, every ordered pair has a unit scalar for the product law, and every invariant complex subspace is tested for irreducibility.",
+      "scope_and_credit": "These are Eidesen’s conventions for all projective error models in Question 11.2. The square-order hypothesis belongs to the subsequent Question 11.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial subgroup is allowed. Since the action at the identity is scalar, its nonzero common phase eigenspace is the whole ambient space.",
+      "clause": "weak-stabilizer-code",
+      "conclusion": "The biconditional identifies the whole simultaneous eigenspace with the chosen subspace. Its two directions demand containment in both directions.",
+      "definitions": "A phase is a complex number of norm one. The simultaneous eigenspace is the set of vectors on which every subgroup element acts by its designated phase.",
+      "dependencies": "Definition 5.2 uses the common phase space from Definition 5.1. The frozen matrix action supplies the eigenvector equation in coordinates.",
+      "hypotheses": "The chosen subspace is nonzero and the phase function takes unit values. Definition 5.2 allows any subgroup under those conditions.",
+      "nonvacuity": "A common phase eigenspace can be nonzero with a function defined on the whole witnessing subgroup. Proposition 5.3 gives the inherited multiplier relation when it is nonzero.",
+      "quantifiers": "One subgroup and one phase function are chosen. The membership equivalence then ranges over every ambient vector, and the eigenvalue identity ranges over every subgroup element.",
+      "scope_and_credit": "This is Eidesen’s weak stabilizer condition. Allowing an arbitrary subgroup preserves the definition used in the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive code dimension makes the inclusion nonzero. Index one is allowed by the definition and the dimension equation then requires the whole ambient space.",
+      "clause": "clifford-code",
+      "conclusion": "The inclusion gives a nonzero intertwiner from the projectively induced action onto the irreducible ambient action. It is an isomorphism exactly when the two dimensions agree.",
+      "definitions": "The restricted action has the ambient multiplier restricted to the subgroup. Its induced representation has dimension given by subgroup index times code dimension.",
+      "dependencies": "Use the coset basis and Frobenius reciprocity in Section 2.4, the ambient irreducibility clause, and the definition of intertwining isomorphism in Section 2.2.",
+      "hypotheses": "The code is nonzero, and the ambient projective action is irreducible. The chosen subgroup preserves the code and its restricted action is irreducible.",
+      "nonvacuity": "The natural intertwiner extends the inclusion using the ambient action. Equal dimensions make this surjection bijective, and an induced isomorphism conversely forces the dimension equation.",
+      "quantifiers": "There exists a subgroup under which the chosen space is invariant. The irreducibility test ranges over all contained invariant subspaces of that space.",
+      "scope_and_credit": "The three conjuncts encode Eidesen’s Definition 5.8 for arbitrary finite models. This dimension argument does not require a nice error basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normal subgroup may be trivial or the entire group. For the trivial subgroup the matching phase gives the whole space, and for the entire group the eigenspace must be invariant.",
+      "clause": "exclude-stabilizer-code",
+      "conclusion": "The final conjunct denies any normal-subgroup witness whose simultaneous eigenspace equals the chosen code, as required by the existence question.",
+      "definitions": "Normality is normality in the entire ambient group. The same simultaneous eigenspace predicate is used for normal subgroups as for the weak stabilizer condition.",
+      "dependencies": "Definition 5.1 gives exactly the normal-subgroup condition. The target reuses the eigenspace equality and its function quantifier in the negation.",
+      "hypotheses": "The subspace is nonzero and the ambient action is a projective error model, so Definition 5.1 applies to any candidate normal subgroup.",
+      "nonvacuity": "A failure of normality for one particular weak-stabilizer witness leaves this obligation open. The target requires exclusion of every normal-subgroup witness.",
+      "quantifiers": "The final negated existential rules out every normal subgroup and every unit-valued phase function for that subgroup.",
+      "scope_and_credit": "This is the exclusion in Eidesen’s Question 11.2. Question 11.3 asks for nonnormality of a particular stabilizer subgroup under square-order and size conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero subspace cannot witness the inequality because weak stabilizer codes are nonzero by definition. The whole space has a trivial-subgroup stabilizer description.",
+      "clause": "code-collection-inequality",
+      "conclusion": "The collections are unequal exactly when some subspace lies in the intersection and outside the stabilizer collection. The target has the affirmative existence polarity.",
+      "definitions": "Each collection consists of the subspaces of the same ambient space having the designated code property. The intersection requires both specified properties of one subspace.",
+      "dependencies": "The conversion uses Definitions 5.1, 5.2 and 5.8 plus Proposition 5.12. The source question is the displayed inequality in Section 11.",
+      "hypotheses": "Every stabilizer code is weak by Definitions 5.1 and 5.2 and is Clifford by Proposition 5.12. The resulting containment holds for any model in scope.",
+      "nonvacuity": "The inclusion fixes the possible side of the set difference and reduces inequality to finding a subspace with the three code properties tested by the target.",
+      "quantifiers": "The code collections are compared within a single chosen model. The question asks whether one model and one subspace can witness a failure of equality.",
+      "scope_and_credit": "The first question at the end of Section 5 states the same issue as an equality question. Question 11.2 asks directly for a failure of equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a0e6a647dc9e69a08aff1c8409bb275a70ea99c676518c7e04feeedde9b89f7e",
+  "repository": "lean4human/L4H-20261211-030953-4C19-CliffordWeakStabilizerCodeOutsideStabilizerCodes",
+  "reviewer_operation": "site-review-quc4VG5S9KXTk09mjg53lPT3NOEFvjm8NEdCUqgqY6o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 11.2 asks for unequal code collections in some projective error model. Definitions 5.1 and 5.2 and Proposition 5.12 prove that stabilizer codes lie in the intersection, so the frozen witness form captures the entire question. The clauses cover the finite nonzero model, unitary projective faithfulness and irreducibility, the weak eigenspace witness, the three Clifford conditions, and the exclusion of all normal-subgroup eigenspace witnesses. The induction equivalence uses the nonzero restricted inclusion and the coset dimension formula from Section 2.4.",
+  "source_digest": "6e54ce8583504b0a8e21f309e4b1951bf64e40ab631c2bce80826089325e7238",
+  "target_id": "proposition"
+}

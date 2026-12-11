@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a projective error model $(G,\\pi)$ on a nonzero finite-dimensional complex Hilbert space $V$ with a nonzero subspace $W\\subseteq V$ that is both a Clifford code and a weak stabilizer code, but is not a stabilizer code?",
+      "id": "witness-domain",
+      "lean_fragment": "  ∃ (d : ℕ) (G : Type) (groupG : Group G),\n    letI : Group G := groupG\n    let V := EuclideanSpace ℂ (Fin d)\n    ∃ (π : G → Matrix (Fin d) (Fin d) ℂ) (W : Submodule ℂ V),\n      let act (x : G) (v : V) : V := Matrix.toEuclideanLin (π x) v\n      let invariantUnder (H : Subgroup G) (U : Submodule ℂ V) : Prop :=\n        ∀ x : H, ∀ v ∈ U, act (x : G) v ∈ U\n      let isEigenspace (H : Subgroup G) : Prop :=\n        ∃ f : H → ℂ, (∀ x, ‖f x‖ = 1) ∧\n          ∀ v : V, v ∈ W ↔ ∀ x : H, act (x : G) v = f x • v\n      0 < d ∧\n      Finite G ∧\n      W ≠ ⊥ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A projective error model consists of a finite group $G$ and a map $\\pi:G\\to\\mathrm{U}(V)$ that induces an injective homomorphism $G\\to\\mathrm{PU}(V)$ and has no invariant subspaces other than zero and $V$. Here $\\mathrm{PU}(V)$ is the quotient of the unitary group by scalar unitaries.",
+      "id": "projective-error-model",
+      "lean_fragment": "      (∀ x, π x ∈ Matrix.unitaryGroup (Fin d) ℂ) ∧\n      (∀ x y, ∃ c : ℂ, ‖c‖ = 1 ∧ π x * π y = c • π (x * y)) ∧\n      (∀ x y, (∃ c : ℂ, ‖c‖ = 1 ∧ π x = c • π y) → x = y) ∧\n      (∀ U : Submodule ℂ V, invariantUnder ⊤ U → U = ⊥ ∨ U = ⊤) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathbb T=\\{z\\in\\mathbb C:|z|=1\\}$. A nonzero subspace $W$ is a weak stabilizer code if there are a subgroup $H\\le G$ and a function $f:H\\to\\mathbb T$ such that\n$$\nW=\\{v\\in V:\\pi(h)v=f(h)v\\ \\text{for every }h\\in H\\}.\n$$",
+      "id": "weak-stabilizer-code",
+      "lean_fragment": "      let isEigenspace (H : Subgroup G) : Prop :=\n        ∃ f : H → ℂ, (∀ x, ‖f x‖ = 1) ∧\n          ∀ v : V, v ∈ W ↔ ∀ x : H, act (x : G) v = f x • v\n      0 < d ∧\n      Finite G ∧\n      W ≠ ⊥ ∧\n      (∀ x, π x ∈ Matrix.unitaryGroup (Fin d) ℂ) ∧\n      (∀ x y, ∃ c : ℂ, ‖c‖ = 1 ∧ π x * π y = c • π (x * y)) ∧\n      (∀ x y, (∃ c : ℂ, ‖c‖ = 1 ∧ π x = c • π y) → x = y) ∧\n      (∀ U : Submodule ℂ V, invariantUnder ⊤ U → U = ⊥ ∨ U = ⊤) ∧\n      (∃ H : Subgroup G, isEigenspace H) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subspace $W$ is a Clifford code if there is a subgroup $L\\le G$ such that $W$ is invariant under $\\pi|_L$, the restriction $\\rho=(\\pi|_L)|_W$ on $W$ is irreducible, and the projective induction $\\operatorname{Ind}_L^G\\rho$ is equivalent to $\\pi$. The induction uses the multiplier of $\\pi$.",
+      "id": "clifford-code",
+      "lean_fragment": "      (∃ L : Subgroup G,\n        invariantUnder L W ∧\n        (∀ U : Submodule ℂ V, U ≤ W → invariantUnder L U → U = ⊥ ∨ U = W) ∧\n        L.index * Module.finrank ℂ W = d) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a stabilizer code the same condition must hold for some normal subgroup of $G$ and some phase function on that subgroup.",
+      "id": "exclude-stabilizer-code",
+      "lean_fragment": "      ¬ ∃ N : Subgroup G, N.Normal ∧ isEigenspace N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, writing $\\mathrm{St}_{(G,\\pi)}(V)$, $\\mathrm{wSt}_{(G,\\pi)}(V)$ and $\\mathrm{Cl}_{(G,\\pi)}(V)$ for the three collections of codes, does there exist such a model with\n$$\n\\mathrm{St}_{(G,\\pi)}(V)\\ne \\mathrm{wSt}_{(G,\\pi)}(V)\\cap\\mathrm{Cl}_{(G,\\pi)}(V)?\n$$",
+      "id": "code-collection-inequality",
+      "lean_fragment": "      (∃ H : Subgroup G, isEigenspace H) ∧\n      (∃ L : Subgroup G,\n        invariantUnder L W ∧\n        (∀ U : Submodule ℂ V, U ≤ W → invariantUnder L U → U = ⊥ ∨ U = W) ∧\n        L.index * Module.finrank ℂ W = d) ∧\n      ¬ ∃ N : Subgroup G, N.Normal ∧ isEigenspace N",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-18021eb235359fb8fe6abd7c9d46bd9a2abfd5f1",
+  "reading": {
+    "en": {
+      "contribution": "The formal target asks for one finite group acting projectively on a positive-dimensional complex Hilbert space and one nonzero code subspace. It expresses projective induction through the dimension of the induced action and uses the same simultaneous phase eigenspace condition for both stabilizer notions.",
+      "credit": "Jonas Eidesen posed Question 11.2 in the third version of Projective error models and stated the equivalent equality question at the end of Section 5. The projective error model and the three code definitions used here follow that paper.",
+      "motivation": "The stabilizer codes belong to both the Clifford codes and the weak stabilizer codes. Their intersection can be strictly larger only if one code satisfies the two broader definitions and has no realization by a normal subgroup. The question asks whether this occurs in a finite projective error model.",
+      "statement": "Does there exist a projective error model $(G,\\pi)$ on a nonzero finite-dimensional complex Hilbert space $V$ with a nonzero subspace $W\\subseteq V$ that is both a Clifford code and a weak stabilizer code, but is not a stabilizer code?\n\nEquivalently, writing $\\mathrm{St}_{(G,\\pi)}(V)$, $\\mathrm{wSt}_{(G,\\pi)}(V)$ and $\\mathrm{Cl}_{(G,\\pi)}(V)$ for the three collections of codes, does there exist such a model with\n$$\n\\mathrm{St}_{(G,\\pi)}(V)\\ne \\mathrm{wSt}_{(G,\\pi)}(V)\\cap\\mathrm{Cl}_{(G,\\pi)}(V)?\n$$",
+      "title": "A Clifford weak stabilizer code that is not a stabilizer code"
+    },
+    "zh": {
+      "contribution": "形式化目标要求给出一个有限群、它在正维复希尔伯特空间上的射影作用和一个非零码子空间。目标用诱导表示的维数条件刻画 Clifford 码，并用同一个共同相位特征空间条件表述两类稳定子码。",
+      "credit": "Jonas Eidesen 在《Projective error models》第三版第十一节提出问题十一点二，并在第五节末以集合等式的形式提出同一问题。射影误差模型和三类码的定义均采用该文的约定。",
+      "motivation": "稳定子码同时属于 Clifford 码和弱稳定子码。两类码的交集若严格包含稳定子码，就存在同时满足这两类定义且无法用任何正规子群的共同相位特征空间描述的码。原题询问有限射影误差模型中是否会出现这种情况。",
+      "statement": "是否存在非零有限维复 Hilbert 空间 $V$ 上的射影误差模型 $(G,\\pi)$，以及非零子空间 $W\\subseteq V$，使得 $W$ 同时是 Clifford 码和弱稳定子码，却不是稳定子码？\n\n等价地，记 $\\mathrm{St}_{(G,\\pi)}(V)$、$\\mathrm{wSt}_{(G,\\pi)}(V)$ 和 $\\mathrm{Cl}_{(G,\\pi)}(V)$ 分别为相应的三类码的集合。是否存在这样的模型，使\n$$\n\\mathrm{St}_{(G,\\pi)}(V)\\ne \\mathrm{wSt}_{(G,\\pi)}(V)\\cap\\mathrm{Cl}_{(G,\\pi)}(V)?\n$$",
+      "title": "是否存在同时为 Clifford 码和弱稳定子码却不是稳定子码的码"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-030953-4C19-CliffordWeakStabilizerCodeOutsideStabilizerCodes",
+  "review_scope": {
+    "boundary_cases": "The zero space and the zero code are excluded explicitly. The full code space is excluded by its trivial-subgroup stabilizer description. All subgroup indices and code dimensions in the Clifford condition are the ordinary finite ones.",
+    "correspondence": {
+      "conclusion": "The same code subspace is Clifford and weak stabilizer, and every normal subgroup with a phase function fails to realize it as a simultaneous eigenspace.",
+      "correspondence": "Proposition 5.12 and the two stabilizer definitions reduce the collection inequality to an existential witness. In orthonormal coordinates, Frobenius reciprocity and the coset basis make the dimension equation equivalent to the required induced isomorphism.",
+      "definitions": "Section 2.2 and Definition 3.2 define the model. Definitions 5.1 and 5.2 give simultaneous phase eigenspaces, with normality for the stabilizer case. Definition 5.8 gives invariant irreducible restriction and projective induction.",
+      "hypotheses": "The ambient space is nonzero, finite dimensional and complex. The group is finite and its representation is unitary, projectively faithful and irreducible. The code is a nonzero complex subspace.",
+      "reviewer": "site-review-quc4VG5S9KXTk09mjg53lPT3NOEFvjm8NEdCUqgqY6o",
+      "scope": "The question covers all finite projective error models and asks for an example. Question 11.3 imposes square order and asks a separate cardinality and nonnormality question.",
+      "source_statement": "Question 11.2 on page 22 asks for a projective error model in which the stabilizer code collection differs from the intersection of the weak stabilizer and Clifford code collections. Section 5 on page 15 asks the equivalent equality question."
+    },
+    "dependencies": "The correspondence uses the paper’s standing conventions, Definitions 3.2, 5.1, 5.2 and 5.8, Proposition 5.12, and the projective coset basis and reciprocity in Section 2.4.",
+    "domains": "Finite groups, positive-dimensional complex Hilbert spaces, projective unitary actions, all complex linear subspaces, and all subgroup functions valued in the unit circle.",
+    "nonvacuity": "Nonzero code dimension gives a nonzero map in the induction argument. The proposed inequivalence is a genuine existence question about admissible projective error models, with neither a dimension cap nor a square-order restriction.",
+    "preparer": "site-publication-18021eb235359fb8fe6abd7c9d46bd9a2abfd5f1",
+    "reviewer": "site-review-quc4VG5S9KXTk09mjg53lPT3NOEFvjm8NEdCUqgqY6o",
+    "source_sha256": "6e54ce8583504b0a8e21f309e4b1951bf64e40ab631c2bce80826089325e7238",
+    "target_digest": "582ee3413cc76d1a037f51051fccaa3d207b36d3315bed15ba2fe7e162d251e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonas Eidesen"
+    ],
+    "locator": "Question 11.2 in section 11 on page 22 of version 3. The equivalent equality question appears as the first question at the end of section 5 on page 15.",
+    "path": "README.md",
+    "prior_credit": "Jonas Eidesen posed the question and introduced the weak stabilizer code definition used here.",
+    "revision": "18021eb235359fb8fe6abd7c9d46bd9a2abfd5f1",
+    "sha256": "6e54ce8583504b0a8e21f309e4b1951bf64e40ab631c2bce80826089325e7238"
+  },
+  "source_digest": "6e54ce8583504b0a8e21f309e4b1951bf64e40ab631c2bce80826089325e7238",
+  "sources": {
+    "README.md": {
+      "sha256": "6e54ce8583504b0a8e21f309e4b1951bf64e40ab631c2bce80826089325e7238"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (d : ℕ) (G : Type) (groupG : Group G),\n    letI : Group G := groupG\n    let V := EuclideanSpace ℂ (Fin d)\n    ∃ (π : G → Matrix (Fin d) (Fin d) ℂ) (W : Submodule ℂ V),\n      let act (x : G) (v : V) : V := Matrix.toEuclideanLin (π x) v\n      let invariantUnder (H : Subgroup G) (U : Submodule ℂ V) : Prop :=\n        ∀ x : H, ∀ v ∈ U, act (x : G) v ∈ U\n      let isEigenspace (H : Subgroup G) : Prop :=\n        ∃ f : H → ℂ, (∀ x, ‖f x‖ = 1) ∧\n          ∀ v : V, v ∈ W ↔ ∀ x : H, act (x : G) v = f x • v\n      0 < d ∧\n      Finite G ∧\n      W ≠ ⊥ ∧\n      (∀ x, π x ∈ Matrix.unitaryGroup (Fin d) ℂ) ∧\n      (∀ x y, ∃ c : ℂ, ‖c‖ = 1 ∧ π x * π y = c • π (x * y)) ∧\n      (∀ x y, (∃ c : ℂ, ‖c‖ = 1 ∧ π x = c • π y) → x = y) ∧\n      (∀ U : Submodule ℂ V, invariantUnder ⊤ U → U = ⊥ ∨ U = ⊤) ∧\n      (∃ H : Subgroup G, isEigenspace H) ∧\n      (∃ L : Subgroup G,\n        invariantUnder L W ∧\n        (∀ U : Submodule ℂ V, U ≤ W → invariantUnder L U → U = ⊥ ∨ U = W) ∧\n        L.index * Module.finrank ℂ W = d) ∧\n      ¬ ∃ N : Subgroup G, N.Normal ∧ isEigenspace N\n",
+    "state": "preparing",
+    "target_digest": "582ee3413cc76d1a037f51051fccaa3d207b36d3315bed15ba2fe7e162d251e0"
+  },
+  "target_id": "proposition"
+}
